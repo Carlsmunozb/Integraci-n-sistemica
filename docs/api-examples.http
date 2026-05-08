@@ -1,0 +1,65 @@
+### Health
+GET http://localhost:5050/health
+
+### CRM opportunity accepted
+POST http://localhost:5050/api/v1/events/crm/opportunity-accepted
+x-hub-api-key: change_me_hub_key
+idempotency-key: crm-opp-456-accepted
+content-type: application/json
+
+{
+  "event_id": "evt-001",
+  "event_type": "crm.opportunity.accepted.v1",
+  "occurred_at": "2026-05-08T10:00:00Z",
+  "correlation_id": "corr-001",
+  "payload": {
+    "lead_id": "crm-lead-123",
+    "opportunity_id": "crm-opp-456",
+    "customer": {
+      "full_name": "Juan Perez",
+      "email": "juan@email.com",
+      "phone": "+56911111111",
+      "tax_id": "11.111.111-1"
+    },
+    "proposal": {
+      "service_code": "DEF_LEGAL_PREMIUM",
+      "currency": "CLP",
+      "initial_fee_amount": 150000,
+      "term_months": 12
+    }
+  }
+}
+
+### Payment confirmed
+POST http://localhost:5050/api/v1/events/payments/initial-paid
+x-hub-api-key: change_me_hub_key
+idempotency-key: pay-789
+content-type: application/json
+
+{
+  "event_id": "evt-pay-001",
+  "event_type": "payments.initial.paid.v1",
+  "occurred_at": "2026-05-08T10:10:00Z",
+  "correlation_id": "corr-001",
+  "payload": {
+    "payment_id": "pay-789",
+    "contract_id": "ctr-001",
+    "installment_id": "ins-001",
+    "amount": 150000,
+    "currency": "CLP",
+    "paid_at": "2026-05-08T10:09:55Z",
+    "gateway_reference": "trx-abc-999"
+  }
+}
+
+### Process status
+GET http://localhost:5050/api/v1/processes/corr-001
+x-hub-api-key: change_me_hub_key
+
+### Outbox
+GET http://localhost:5050/api/v1/outbox
+x-hub-api-key: change_me_hub_key
+
+### Process outbox
+POST http://localhost:5050/api/v1/outbox/process
+x-hub-api-key: change_me_hub_key
